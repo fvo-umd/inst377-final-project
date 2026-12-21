@@ -1,0 +1,432 @@
+/* washi paper colors: background #F4EBDD, panels #FFF8EE, accent #B5432F, green #6B7F4E, text #3A2A20 */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F4EBDD;
+    color: #3A2A20;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    margin: 0;
+}
+
+h1, h2, h3 {
+    font-family: 'Noto Serif JP', Georgia, serif;
+}
+
+a {
+    color: #B5432F;
+}
+
+/* header and nav */
+
+header {
+    text-align: center;
+    padding: 30px 20px 10px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+    color: #B5432F;
+}
+
+header p {
+    margin: 5px 0 0;
+}
+
+nav {
+    background-color: #3A2A20;
+    max-width: 1120px;
+    margin: 15px auto 25px;
+    border-radius: 15px;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    border-radius: 10px;
+}
+
+nav li a {
+    display: block;
+    color: #FFF8EE;
+    padding: 15px 30px;
+    text-decoration: none;
+}
+
+nav li:hover, nav li.active {
+    background-color: #B5432F;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* the boxes everything sits in */
+
+.panel {
+    background-color: #FFF8EE;
+    border: 1px solid #E2D3BD;
+    border-radius: 15px;
+    padding: 20px 25px;
+    margin-bottom: 25px;
+}
+
+.panel h2, .panel h3 {
+    margin-top: 0;
+}
+
+.textPanel li {
+    margin-bottom: 8px;
+}
+
+.credit {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+/* buttons, based on my button from assignment 2 */
+
+.customButton {
+    display: inline-block;
+    background-color: #B5432F;
+    border: 2px solid #B5432F;
+    border-radius: 15px;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 20px;
+    margin: 5px 5px 0 0;
+    text-decoration: none;
+    transition: all 300ms;
+}
+
+.customButton:hover {
+    box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px;
+    transform: translateY(-2px);
+}
+
+.customButton:active {
+    box-shadow: none;
+    transform: translateY(0);
+}
+
+/* intro and weather on the home page */
+
+.introRow, .placeRow {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+.placeRow .panel {
+    margin-bottom: 25px;
+}
+
+.weatherBox {
+    background-color: #6B7F4E;
+    border-color: #6B7F4E;
+    color: #FFF8EE;
+}
+
+.weatherBox a {
+    color: #FFF8EE;
+}
+
+#weatherDetails {
+    display: none;
+}
+
+#weatherTemp {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 0;
+}
+
+#weatherConditions {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.weatherStats {
+    display: flex;
+    gap: 30px;
+}
+
+.weatherStats p, .weatherStats h3 {
+    margin: 0;
+}
+
+/* the main map */
+
+#map {
+    height: 600px;
+    border-radius: 10px;
+    border: 1px solid #E2D3BD;
+}
+
+#mapMessage {
+    margin-top: 0;
+}
+
+.mapPopup a {
+    font-family: 'Noto Serif JP', Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: #B5432F;
+}
+
+.mapPopup p {
+    margin: 6px 0;
+}
+
+.popupPhoto {
+    display: block;
+    width: 240px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.mapPopup .popupMore {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+.popupCategory {
+    color: #6B7F4E;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+/* category filter buttons */
+
+#filterButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filterButton {
+    background-color: #FFF8EE;
+    border: 2px solid #3A2A20;
+    border-radius: 20px;
+    color: #3A2A20;
+    cursor: pointer;
+    font-size: 15px;
+    padding: 8px 16px;
+}
+
+.filterButton:hover, .filterButton.active {
+    background-color: #3A2A20;
+    color: #FFF8EE;
+}
+
+/* little colored dots that match the map pins */
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.landmarks {
+    background-color: #E53935;
+}
+
+.nature {
+    background-color: #2E9E44;
+}
+
+.food {
+    background-color: #F5891F;
+}
+
+.cafes {
+    background-color: #0FA3A3;
+}
+
+.shopping {
+    background-color: #2F6FDE;
+}
+
+.local {
+    background-color: #A23BD6;
+}
+
+/* place cards under the map */
+
+#placeCards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.placeCard {
+    background-color: white;
+    border: 1px solid #E2D3BD;
+    border-top: 6px solid #B5432F;
+    border-radius: 10px;
+    padding: 15px 18px;
+}
+
+.placeCard h3 {
+    margin: 5px 0 15px 0;
+}
+
+.cardPhoto {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.cardCategory {
+    color: #6B7F4E;
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* place page */
+
+.backLink {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+#placeDetails {
+    display: none;
+}
+
+#placeName {
+    font-size: 32px;
+    margin: 5px 0;
+}
+
+#placeRating {
+    color: #B5432F;
+    margin-top: 0;
+}
+
+/* photo carousel on the place page */
+
+#placeCarousel {
+    display: none;
+    width: 100%;
+    height: 480px;
+    background-color: #3A2A20;
+    border-radius: 15px;
+    --swiper-navigation-color: #FFF8EE;
+    --swiper-pagination-color: #FFF8EE;
+}
+
+#placeCarousel img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* street view */
+
+#streetView iframe {
+    width: 100%;
+    height: 450px;
+    border: 0;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* review form */
+
+form label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 5px;
+}
+
+form select, form textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #b9a88f;
+    border-radius: 5px;
+    background-color: white;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+form button {
+    margin-top: 15px;
+}
+
+#starPicker .star {
+    font-size: 32px;
+    color: #E2D3BD;
+    cursor: pointer;
+}
+
+#starPicker .star.picked {
+    color: #B5432F;
+}
+
+/* review list */
+
+.review {
+    border-bottom: 1px solid #E2D3BD;
+    padding: 10px 0;
+}
+
+.review p {
+    margin: 4px 0;
+}
+
+.reviewTop {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.reviewStars {
+    color: #B5432F;
+    font-size: 18px;
+}
+
+.reviewPrice {
+    font-weight: bold;
+    color: #6B7F4E;
+}
+
+.reviewDate {
+    font-size: 13px;
+    color: #8a7a6a;
+}
+
+/* hides the arrows when a place only has one photo */
+#placeCarousel .swiper-button-disabled {
+    display: none;
+}

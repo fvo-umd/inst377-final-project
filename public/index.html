@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kyoto Travel Guide</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="home.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Kyoto Travel Guide</h1>
+        <p>My personal picks from a year living in Kyoto</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li class="active"><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="help.html">Help</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="introRow">
+            <div class="panel introBox">
+                <h2>Welcome to Kyoto</h2>
+                <p>
+                    Kyoto served as Japan's capital for over 1,000 years, and its temples,
+                    shrines, gardens, and historic streets still reflect that history today.
+                    This guide brings together 31 places I recommend from my year studying
+                    abroad at Kyoto University, from well known landmarks to the local
+                    restaurants, cafés, and nature spots that are easy to overlook.
+                </p>
+                <p>
+                    Select a pin on the map to preview a place, or scroll down to browse
+                    every location by category. Each place page includes photos, directions,
+                    Street View, and reviews from other visitors.
+                </p>
+            </div>
+
+            <div class="panel weatherBox">
+                <h2>Kyoto Weather Right Now</h2>
+
+                <p id="weatherMessage">Loading weather...</p>
+
+                <div id="weatherDetails">
+                    <p id="weatherTemp"></p>
+                    <p id="weatherConditions"></p>
+
+                    <div class="weatherStats">
+                        <div>
+                            <p>High / Low</p>
+                            <h3 id="weatherHighLow"></h3>
+                        </div>
+
+                        <div>
+                            <p>Humidity</p>
+                            <h3 id="weatherHumidity"></h3>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="credit">
+                    Weather from
+                    <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="panel mapBox">
+            <h2>Map: Kyoto Recommendations</h2>
+            <p id="mapMessage">Loading places...</p>
+            <div id="map"></div>
+        </div>
+
+        <div class="panel">
+            <h2>All Places</h2>
+
+            <!-- category buttons, these also filter the pins on the map -->
+            <div id="filterButtons">
+                <button class="filterButton active" onclick="filterPlaces('All')">All</button>
+                <button class="filterButton" onclick="filterPlaces('Landmarks')">
+                    <span class="dot landmarks"></span>Landmarks
+                </button>
+                <button class="filterButton" onclick="filterPlaces('Nature')">
+                    <span class="dot nature"></span>Nature
+                </button>
+                <button class="filterButton" onclick="filterPlaces('Food')">
+                    <span class="dot food"></span>Food
+                </button>
+                <button class="filterButton" onclick="filterPlaces('Cafés')">
+                    <span class="dot cafes"></span>Cafés
+                </button>
+                <button class="filterButton" onclick="filterPlaces('Shopping')">
+                    <span class="dot shopping"></span>Shopping
+                </button>
+                <button class="filterButton" onclick="filterPlaces('Local Favorites')">
+                    <span class="dot local"></span>Local Favorites
+                </button>
+            </div>
+
+            <div id="placeCards"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>INST377: Kyoto Travel Guide</p>
+    </footer>
+</body>
+</html>
